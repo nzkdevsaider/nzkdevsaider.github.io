@@ -14,7 +14,6 @@ const Presentation = () => {
     <div className="relative z-10 -mt-20 flex flex-col items-start gap-2 pb-4">
       {/* Row 1: Freelance badge + Socials (mobile only) */}
       <div className="flex flex-row items-center justify-between w-full">
-        <FreelanceBadge />
         <div className="flex md:hidden">
           <SocialLinks />
         </div>
