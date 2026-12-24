@@ -1,31 +1,39 @@
 import { projects } from "@/lib/cv.json";
 
+const tilts = ["md:-rotate-2", "md:rotate-1 md:mt-12", "md:-rotate-1 md:mt-4"];
+
 const Projects = () => (
   <>
-    <section id="proyectos" className="flex flex-col gap-6 py-16">
-      <h2 className="text-3xl font-semibold tracking-tight">Ukiyo, mi tema para VS Code</h2>
-      <a href="https://github.com/nzkdevsaider/vscode-ukiyo-themes" className="group flex flex-col gap-3">
+    <section id="proyectos" className="py-24">
+      <h2 className="reveal mb-10 text-4xl font-semibold tracking-tighter md:text-6xl">
+        Ukiyo, mi tema para VS Code
+      </h2>
+      <a href="https://github.com/nzkdevsaider/vscode-ukiyo-themes" className="reveal die-cut lift block -rotate-1 p-3">
         <img
           src="https://raw.githubusercontent.com/nzkdevsaider/vscode-ukiyo-themes/main/assets/banner.jpg"
           alt="Vista del tema Ukiyo para Visual Studio Code"
-          className="w-full rounded-2xl transition-transform duration-500 group-hover:scale-[1.01] motion-reduce:transform-none"
+          className="w-full rounded-xl"
           loading="lazy"
         />
-        <span className="link link-hover text-base-content/75">Descargar el tema</span>
+        <span className="block px-2 pt-3 font-medium">Descargar el tema</span>
       </a>
     </section>
 
-    <section className="py-16">
-      <h2 className="mb-6 text-3xl font-semibold tracking-tight">Más proyectos</h2>
-      <ul className="flex flex-col">
-        {projects.map((project) => (
-          <li key={project.name}>
-            <a
-              href={project.url}
-              className="-mx-4 grid gap-2 rounded-2xl px-4 py-5 transition-colors hover:bg-base-200 md:grid-cols-[1fr_2fr]"
-            >
-              <span className="text-xl font-medium">{project.name}</span>
-              <span className="text-base-content/70">{project.description}</span>
+    <section className="py-24">
+      <h2 className="reveal mb-10 text-4xl font-semibold tracking-tighter md:text-6xl">Más proyectos</h2>
+      <ul className="grid gap-8 md:grid-cols-3 md:items-start">
+        {projects.map((project, index) => (
+          <li key={project.name} className={`reveal ${tilts[index % tilts.length]}`}>
+            <a href={project.url} className="die-cut lift flex min-h-64 flex-col gap-4 p-6">
+              <span className="text-2xl font-semibold leading-tight tracking-tight">{project.name}</span>
+              <span className="text-base-content/80">{project.description}</span>
+              <span className="mt-auto flex flex-wrap gap-2">
+                {project.highlights.map((highlight) => (
+                  <span key={highlight} className="rounded-full bg-base-200 px-3 py-1 text-sm font-medium">
+                    {highlight}
+                  </span>
+                ))}
+              </span>
             </a>
           </li>
         ))}

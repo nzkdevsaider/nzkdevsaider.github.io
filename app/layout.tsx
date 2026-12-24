@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import SmoothScroll from "@/components/molecules/SmoothScroll";
 import RESUME_DATA from "@/lib/cv.json";
 
 const geist = Geist({
@@ -22,8 +23,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className={`${geist.className} min-h-screen overflow-x-hidden wrap-anywhere antialiased`}>
-        <div className="mx-auto max-w-5xl px-6 md:px-10">{children}</div>
+      <body className={`${geist.className} min-h-screen wrap-anywhere antialiased`}>
+        <SmoothScroll />
+        <div className="mx-auto max-w-6xl px-3 md:px-8">{children}</div>
       </body>
     </html>
   );

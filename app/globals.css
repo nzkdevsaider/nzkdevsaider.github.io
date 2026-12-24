@@ -46,8 +46,101 @@
   --noise: 0;
 }
 
-html {
-  scroll-behavior: smooth;
+:root {
+  --color-die-cut: oklch(99% 0.003 40);
+  --color-flap-shade: oklch(74% 0.012 40);
+  --color-sheen: oklch(100% 0 0 / 0.5);
+  --shadow-stuck: drop-shadow(0 2px 2px oklch(20% 0.02 42 / 0.35));
+  --shadow-lifted: drop-shadow(0 18px 14px oklch(20% 0.02 42 / 0.32));
+  --shadow-peeled: drop-shadow(0 30px 22px oklch(20% 0.02 42 / 0.3));
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.lid {
+  border-radius: 2rem;
+  background: var(--color-primary);
+}
+
+.die-cut {
+  border-radius: 1.25rem;
+  background: var(--color-die-cut);
+  color: var(--color-base-content);
+  filter: var(--shadow-stuck);
+}
+
+.name-sticker {
+  display: block;
+  padding: 0.05em 0.25em 0.12em;
+  font-size: min(3.5rem, 14vw);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+@media (width >= 48rem) {
+  .name-sticker {
+    font-size: min(8rem, 9vw);
+  }
+}
+
+.action {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  rotate: -2deg;
+}
+
+.action,
+.lift {
+  transition:
+    translate 0.25s ease-out,
+    filter 0.25s ease-out;
+}
+
+.action:hover,
+.lift:hover {
+  translate: 0 -6px;
+  filter: var(--shadow-lifted);
+}
+
+.draggable {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  animation: slap 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+  animation-delay: calc(var(--order) * 90ms);
+  transition:
+    scale 0.3s ease-out,
+    filter 0.3s ease-out;
+}
+
+.draggable:hover {
+  scale: 1.04;
+  filter: var(--shadow-lifted);
+}
+
+.draggable:active {
+  z-index: 50;
+  cursor: grabbing;
+  scale: 1.1;
+  filter: var(--shadow-peeled);
+}
+
+@keyframes slap {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
 }
 
 @property --peel {
@@ -57,14 +150,9 @@ html {
 }
 
 .sticker {
-  position: relative;
   aspect-ratio: 1;
   overflow: clip;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  scale: 1;
-  filter: drop-shadow(0 2px 2px oklch(31.81% 0.021 42 / 0.35));
+  filter: var(--shadow-stuck);
   transition:
     --peel 0.45s cubic-bezier(0.3, 1.4, 0.5, 1),
     scale 0.3s ease-out,
@@ -73,16 +161,10 @@ html {
 
 .sticker:hover {
   --peel: 124%;
-  scale: 1.05;
-  filter: drop-shadow(0 18px 14px oklch(31.81% 0.021 42 / 0.3));
 }
 
 .sticker:active {
   --peel: 114%;
-  cursor: grabbing;
-  scale: 1.1;
-  z-index: 50;
-  filter: drop-shadow(0 30px 22px oklch(31.81% 0.021 42 / 0.28));
 }
 
 .sticker-face,
@@ -108,13 +190,7 @@ html {
 
 .sticker-glare {
   mask-size: contain;
-  background: linear-gradient(
-      115deg,
-      transparent 38%,
-      oklch(100% 0 0 / 0.5) 50%,
-      transparent 62%
-    )
-    120% 0 / 300% 100% no-repeat;
+  background: linear-gradient(115deg, transparent 38%, var(--color-sheen) 50%, transparent 62%) 120% 0 / 300% 100% no-repeat;
   mix-blend-mode: soft-light;
   transition: background-position 0.7s ease-out;
 }
@@ -127,25 +203,158 @@ html {
   mask-size: contain;
   background: linear-gradient(
     135deg,
-    oklch(98% 0.004 40) calc(var(--peel) / 2),
-    oklch(74% 0.012 40) calc(var(--peel) / 2 + 14%)
+    var(--color-die-cut) calc(var(--peel) / 2),
+    var(--color-flap-shade) calc(var(--peel) / 2 + 14%)
   );
-  clip-path: polygon(
-    100% calc(var(--peel) - 100%),
-    100% 100%,
-    calc(var(--peel) - 100%) 100%
-  );
+  clip-path: polygon(100% calc(var(--peel) - 100%), 100% 100%, calc(var(--peel) - 100%) 100%);
   transform-origin: 0 0;
   transform: translate(var(--peel), var(--peel)) matrix(0, -1, -1, 0, 0, 0);
 }
 
+.quote {
+  position: relative;
+  padding-top: 0.9em;
+}
+
+.quote::before,
+.quote p::after {
+  color: var(--color-accent);
+  font-size: 2.6em;
+  font-weight: 600;
+  line-height: 0;
+}
+
+.quote::before {
+  content: "“" / "";
+  position: absolute;
+  top: 0.45em;
+  left: -0.05em;
+}
+
+.quote p::after {
+  content: "”" / "";
+  margin-left: 0.08em;
+  vertical-align: -0.4em;
+}
+
+.shader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.company {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  overflow: hidden;
+  padding: 0.08em 0.6em 0.08em 0.12em;
+  border-radius: 999px;
+  background: var(--color-die-cut);
+  color: var(--color-base-content);
+  font-weight: 600;
+  line-height: 1.25;
+  vertical-align: middle;
+  rotate: -2deg;
+  box-shadow: 0 0.2em 0.6em oklch(from var(--color-base-content) 18% c h / 0.45);
+  transition:
+    rotate 0.3s ease-out,
+    scale 0.3s ease-out;
+}
+
+.company img {
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.company::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, oklch(from var(--color-secondary) l c h / 0.6) 50%, transparent 65%);
+  translate: -120% 0;
+  animation: shine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.company:hover {
+  rotate: 2deg;
+  scale: 1.08;
+}
+
+@keyframes shine {
+  40%,
+  100% {
+    translate: 120% 0;
+  }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fill-track {
+      view-timeline: --fill block;
+    }
+
+    .scroll-fill {
+      background:
+        linear-gradient(var(--color-base-content), var(--color-base-content)) left / 0% 100% no-repeat,
+        linear-gradient(
+            oklch(from var(--color-base-content) l c h / 0.18),
+            oklch(from var(--color-base-content) l c h / 0.18)
+          )
+          left / 100% 100% no-repeat;
+      background-clip: text;
+      color: transparent;
+      animation: fill-text linear both;
+      animation-timeline: --fill;
+      animation-range: cover 18% cover 52%;
+    }
+  }
+}
+
+@keyframes fill-text {
+  to {
+    background-size:
+      100% 100%,
+      100% 100%;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(3rem) scale(0.92);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .company,
+  .company::after {
+    animation: none;
+    transition: none;
   }
 
-  .sticker,
-  .sticker-glare {
+  .draggable,
+  .sticker-glare,
+  .action,
+  .lift {
+    animation: none;
     transition: none;
   }
 }
