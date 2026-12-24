@@ -8,7 +8,7 @@ const Projects = () => (
       <h2 className="reveal mb-10 text-4xl font-semibold tracking-tighter md:text-6xl">
         Ukiyo, mi tema para VS Code
       </h2>
-      <a href="https://github.com/nzkdevsaider/vscode-ukiyo-themes" className="reveal die-cut lift block -rotate-1 p-3">
+      <a href="https://marketplace.visualstudio.com/items?itemName=nzkdevsaider.ukiyo-themes" className="reveal die-cut lift block -rotate-1 p-3">
         <img
           src="https://raw.githubusercontent.com/nzkdevsaider/vscode-ukiyo-themes/main/assets/banner.jpg"
           alt="Vista del tema Ukiyo para Visual Studio Code"

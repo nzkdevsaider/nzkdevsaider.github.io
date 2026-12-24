@@ -1,6 +1,6 @@
 import Draggable from "@/components/molecules/Draggable";
 import LiquidShader from "@/components/molecules/LiquidShader";
-import Sticker from "@/components/molecules/Sticker";
+import StickerBoard from "@/components/molecules/StickerBoard";
 import { basics, work } from "@/lib/cv.json";
 
 const Hero = () => {
@@ -42,22 +42,7 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="relative h-72 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[45%]">
-        <Sticker
-          src="/assets/sticker01.png"
-          alt="Sticker de Octocat"
-          tilt={11}
-          order={3}
-          className="absolute! right-0 top-0 w-3/5 md:right-[4%] md:top-[6%] md:w-3/4"
-        />
-        <Sticker
-          src="/assets/sticker02.png"
-          alt="Sticker de Darth Vader"
-          tilt={-14}
-          order={4}
-          className="absolute! bottom-0 left-0 w-1/2 md:bottom-[4%] md:w-2/3"
-        />
-      </div>
+      <StickerBoard className="relative z-20 h-96 md:pointer-events-none md:absolute md:inset-0 md:h-auto" />
     </header>
   );
 };
