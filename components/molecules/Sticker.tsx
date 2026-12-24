@@ -1,71 +1,22 @@
-"use client";
+import Draggable from "@/components/molecules/Draggable";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
-
-interface StickerProps {
+type StickerProps = {
   src: string;
-  alt?: string;
-  rotation?: number;
-  size?: number;
+  alt: string;
+  tilt: number;
+  order: number;
   className?: string;
-}
+};
 
-const Sticker = ({
-  src,
-  alt = "Sticker",
-  rotation = 0,
-  size = 100,
-  className,
-}: StickerProps) => {
-  const [hovered, setHovered] = useState(false);
-  const [dragging, setDragging] = useState(false);
-
-  const isIdle = !hovered && !dragging;
+const Sticker = ({ src, alt, tilt, order, className = "" }: StickerProps) => {
+  const mask = { maskImage: `url(${src})`, WebkitMaskImage: `url(${src})` };
 
   return (
-    // Outer: owns drag x/y — no float animation here to avoid y conflicts
-    <motion.div
-      className={cn("relative touch-none", className)}
-      style={{
-        width: size,
-        height: size,
-        cursor: dragging ? "grabbing" : "grab",
-        zIndex: dragging ? 9999 : "auto",
-      }}
-      drag
-      dragMomentum={false}
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => setHovered(false)}
-      onDragStart={() => setDragging(true)}
-      onDragEnd={() => setDragging(false)}
-    >
-      {/* Inner: float y + rotation only — scale is NOT here to avoid loop conflicts */}
-      <motion.div
-        style={{ width: "100%", height: "100%", rotate: rotation }}
-        animate={isIdle ? { y: [0, -10, 0] } : { y: 0 }}
-        transition={
-          isIdle
-            ? { duration: 3, repeat: Infinity, ease: "easeInOut", repeatType: "loop" }
-            : { duration: 0.25, ease: "easeOut" }
-        }
-      >
-        {/* Scale lives here, separate from the loop so it never re-triggers */}
-        <motion.div
-          style={{ width: "100%", height: "100%" }}
-          animate={{ scale: dragging ? 1.18 : hovered ? 1.1 : 1 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-        >
-          <img
-            src={src}
-            alt={alt}
-            draggable={false}
-            className="w-full h-full object-contain select-none pointer-events-none"
-          />
-        </motion.div>
-      </motion.div>
-    </motion.div>
+    <Draggable className={`sticker ${className}`} tilt={tilt} order={order}>
+      <img src={src} alt={alt} draggable={false} className="sticker-face" />
+      <span className="sticker-glare" style={mask} aria-hidden />
+      <span className="sticker-flap" style={mask} aria-hidden />
+    </Draggable>
   );
 };
 

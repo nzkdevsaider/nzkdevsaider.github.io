@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Ukiyo Portfolio
-description: Personal portfolio design system for Sebastián Morales. Warm earthy tones with a card-centric layout and animated sticker accents.
+description: Personal portfolio design system for Sebastián Morales. Warm earthy tones, full-width editorial layout and peelable stickers.
 colors:
   surface: "#f5f0ea"
   surface-dim: "#ede5d8"
